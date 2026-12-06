@@ -13,31 +13,157 @@
 <title>OLIM BOLA — Yusuf chempion bo‘lishi uchun!</title>
 <style>
 :root{--blue:#1769d2;--deep:#104b9b;--sky:#eaf4ff;--yellow:#ffd447;--ink:#18324b;--muted:#64748b;--white:#fff;--green:#1b9b68;--red:#d84b4b;--shadow:0 8px 24px #16477b18}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#edf6ff,#fff9df);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1180px;margin:auto;padding:18px}.hero{background:linear-gradient(120deg,#1769d2,#368be9);color:white;border-radius:26px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:var(--shadow)}.hero h1{margin:0;font-size:clamp(24px,4vw,38px);line-height:1.15}.hero p{margin:8px 0 0;color:#e7f2ff}.hero-badge{background:var(--yellow);color:#533e00;border-radius:18px;padding:12px 16px;font-weight:900;white-space:nowrap}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.stat{background:white;border-radius:15px;padding:11px 16px;box-shadow:var(--shadow);font-weight:750}.stat span{color:var(--blue)}.section-title{font-size:24px;margin:24px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}.tile{background:white;border-radius:20px;padding:18px;box-shadow:var(--shadow);text-align:left;min-height:145px;border:2px solid transparent;transition:.18s}.tile:hover{transform:translateY(-3px);border-color:#b9d8ff}.tile .emoji{font-size:36px;display:block;margin-bottom:8px}.tile strong{font-size:18px}.tile small{display:block;color:var(--muted);margin-top:5px}.panel{background:white;border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-top:18px}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.btn{padding:11px 17px;border-radius:13px;background:var(--blue);color:white;font-weight:750}.btn:hover{background:var(--deep)}.btn.light{background:#eaf3ff;color:var(--deep)}.btn.yellow{background:var(--yellow);color:#553e00}.btn.red{background:#fff0f0;color:#a52e2e}.btn:disabled{opacity:.45;cursor:not-allowed}.back{margin-bottom:12px}.muted{color:var(--muted)}.hidden{display:none!important}.question{font-size:clamp(30px,6vw,48px);font-weight:900;text-align:center;margin:22px 0;color:var(--deep)}.answer-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.answer-row input{width:180px;max-width:55vw;padding:13px;border:2px solid #cbdcf0;border-radius:12px;font-size:22px;text-align:center}.feedback{min-height:32px;text-align:center;font-weight:800;margin:14px}.good{color:var(--green)}.bad{color:var(--red)}.progress{height:10px;background:#e7eef7;border-radius:99px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#ffd447,#27a8ee);width:0;transition:width .2s}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.learn-card{background:#f8fbff;border:1px solid #dbeafe;border-radius:17px;padding:15px;text-align:center;cursor:pointer}.learn-card:hover{background:#edf6ff}.learn-card .emoji{font-size:42px}.learn-card strong{display:block;margin-top:6px}.learn-card small{color:var(--muted)}.swatch{height:76px;border-radius:14px;margin-bottom:9px;border:1px solid #0001}.letter{font-size:42px;font-weight:900;color:var(--blue);line-height:1.2}.letter-card{background:#f8fbff;border-radius:18px;padding:15px;text-align:center;border:1px solid #dceaff}.letter-card p{margin:5px 0}.quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}.quiz-options button{padding:14px;background:#edf5ff;color:#174d8e;border:2px solid #d8e9ff;border-radius:13px;font-weight:800}.quiz-options button:hover{border-color:var(--blue)}.medal{font-size:38px;animation:pop .65s ease-in-out}@keyframes pop{0%{transform:scale(.5);opacity:.4}65%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}.notice{background:#fff9df;border-left:5px solid var(--yellow);padding:13px 15px;border-radius:12px;margin:12px 0}.detail{font-size:20px;text-align:center;padding:18px;background:#f4f9ff;border-radius:16px;margin-top:14px}.footer{text-align:center;color:var(--muted);padding:28px 10px 36px;font-size:13px;line-height:1.7} @media(max-width:650px){.wrap{padding:11px}.hero{padding:19px;display:block}.hero-badge{display:inline-block;margin-top:13px}.panel{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:14px;min-height:130px}.tile .emoji{font-size:30px}}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#edf6ff,#fff9df);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.wrap{max-width:1180px;margin:auto;padding:18px}
+.hero{background:linear-gradient(120deg,#1769d2,#368be9);color:white;border-radius:26px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:var(--shadow)}
+.hero h1{margin:0;font-size:clamp(24px,4vw,38px);line-height:1.15}
+.hero p{margin:8px 0 0;color:#e7f2ff}
+.hero-badge{background:var(--yellow);color:#533e00;border-radius:18px;padding:12px 16px;font-weight:900;white-space:nowrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.stat{background:white;border-radius:15px;padding:11px 16px;box-shadow:var(--shadow);font-weight:750}
+.stat span{color:var(--blue)}
+.section-title{font-size:24px;margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+.tile{background:white;border-radius:20px;padding:18px;box-shadow:var(--shadow);text-align:left;min-height:145px;border:2px solid transparent;transition:.18s}
+.tile:hover{transform:translateY(-3px);border-color:#b9d8ff}
+.tile .emoji{font-size:36px;display:block;margin-bottom:8px}
+.tile strong{font-size:18px}
+.tile small{display:block;color:var(--muted);margin-top:5px}
+.panel{background:white;border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-top:18px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{padding:11px 17px;border-radius:13px;background:var(--blue);color:white;font-weight:750}
+.btn:hover{background:var(--deep)}
+.btn.light{background:#eaf3ff;color:var(--deep)}
+.btn.yellow{background:var(--yellow);color:#553e00}
+.btn.red{background:#fff0f0;color:#a52e2e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.back{margin-bottom:12px}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.question{font-size:clamp(30px,6vw,48px);font-weight:900;text-align:center;margin:22px 0;color:var(--deep)}
+.answer-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.answer-row input{width:180px;max-width:55vw;padding:13px;border:2px solid #cbdcf0;border-radius:12px;font-size:22px;text-align:center}
+.feedback{min-height:32px;text-align:center;font-weight:800;margin:14px}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.progress{height:10px;background:#e7eef7;border-radius:99px;overflow:hidden;margin:12px 0}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#ffd447,#27a8ee);width:0;transition:width .2s}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.learn-card{background:#f8fbff;border:1px solid #dbeafe;border-radius:17px;padding:15px;text-align:center;cursor:pointer}
+.learn-card:hover{background:#edf6ff}
+.learn-card .emoji{font-size:42px}
+.learn-card strong{display:block;margin-top:6px}
+.learn-card small{color:var(--muted)}
+.swatch{height:76px;border-radius:14px;margin-bottom:9px;border:1px solid #0001}
+.letter{font-size:42px;font-weight:900;color:var(--blue);line-height:1.2}
+.letter-card{background:#f8fbff;border-radius:18px;padding:15px;text-align:center;border:1px solid #dceaff;cursor:pointer}
+.letter-card p{margin:5px 0}
+.quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+.quiz-options button{padding:14px;background:#edf5ff;color:#174d8e;border:2px solid #d8e9ff;border-radius:13px;font-weight:800}
+.quiz-options button:hover{border-color:var(--blue)}
+.medal{font-size:38px;animation:pop .65s ease-in-out}
+@keyframes pop{0%{transform:scale(.5);opacity:.4}65%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.notice{background:#fff9df;border-left:5px solid var(--yellow);padding:13px 15px;border-radius:12px;margin:12px 0}
+.detail{font-size:20px;text-align:center;padding:18px;background:#f4f9ff;border-radius:16px;margin-top:14px}
+.footer{text-align:center;color:var(--muted);padding:28px 10px 36px;font-size:13px;line-height:1.7}
+@media(max-width:650px){.wrap{padding:11px}.hero{padding:19px;display:block}.hero-badge{display:inline-block;margin-top:13px}.panel{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:14px;min-height:130px}.tile .emoji{font-size:30px}}
 </style>
 </head>
-<body><div class="wrap">
-<header class="hero"><div><h1>🌟 OLIM BOLA</h1><p>Yusuf chempion bo‘lishi uchun! — O‘yna, o‘rgan, kashf et!</p></div><div class="hero-badge">🏆 BILIM CHEMPIONI</div></header>
-<div class="stats"><div class="stat">⭐ Ball: <span id="totalPoints">0</span></div><div class="stat">🏅 Yutuqlar: <span id="achievementCount">0</span></div><div class="stat">🔥 To‘g‘ri javoblar: <span id="correctTotal">0</span></div></div>
-<main id="home"><h2 class="section-title">Qaysi bo‘limni tanlaymiz?</h2><div class="grid">
-<button class="tile" onclick="openMath()"><span class="emoji">➕</span><strong>Matematika</strong><small>Qo‘shish, ayirish, ko‘paytirish, bo‘lish</small></button>
-<button class="tile" onclick="openColors()"><span class="emoji">🎨</span><strong>Ranglar</strong><small>10 ta rang — uch tilda</small></button>
-<button class="tile" onclick="openAnimals()"><span class="emoji">🦁</span><strong>Hayvonlar va qushlar</strong><small>20 ta tanishuv kartochkasi</small></button>
-<button class="tile" onclick="openFoods()"><span class="emoji">🍎</span><strong>Meva va oziq-ovqatlar</strong><small>20 ta mahsulot — uch tilda</small></button>
-<button class="tile" onclick="openAlphabet()"><span class="emoji">🔤</span><strong>Yangi o‘zbek alifbosi</strong><small>28 harf va tutuq belgisi</small></button>
-<button class="tile" onclick="openWords()"><span class="emoji">🌍</span><strong>Uch tilda so‘zlar</strong><small>O‘zbekcha, ruscha, inglizcha</small></button>
-<button class="tile" onclick="openAchievements()"><span class="emoji">🏆</span><strong>Mening yutuqlarim</strong><small>Ballar, yulduzlar va medallar</small></button>
-</div><div class="notice">💡 Har kuni oz-ozdan mashq qil. Har bir yangi bilim — katta yutuq!</div></main>
-<section id="app" class="hidden"></section>
-<footer class="footer">Har bir farzandning birinchi ustozi — otasidir. Yaxshi ota bo‘lish ilinjida Dilshod Yakubov tomonidan ishlab chiqildi.</footer>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>🌟 OLIM BOLA</h1>
+      <p>Yusuf chempion bo‘lishi uchun! — O‘yna, o‘rgan, kashf et!</p>
+    </div>
+    <div class="hero-badge">🏆 BILIM CHEMPIONI</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat">⭐ Ball: <span id="totalPoints">0</span></div>
+    <div class="stat">🏅 Yutuqlar: <span id="achievementCount">0</span></div>
+    <div class="stat">🔥 To‘g‘ri javoblar: <span id="correctTotal">0</span></div>
+  </div>
+
+  <main id="home">
+    <h2 class="section-title">Qaysi bo‘limni tanlaymiz?</h2>
+    <div class="grid">
+      <button class="tile" onclick="openMath()"><span class="emoji">➕</span><strong>Matematika</strong><small>Qo‘shish, ayirish, ko‘paytirish, bo‘lish</small></button>
+      <button class="tile" onclick="openColors()"><span class="emoji">🎨</span><strong>Ranglar</strong><small>10 ta rang — uch tilda</small></button>
+      <button class="tile" onclick="openAnimals()"><span class="emoji">🦁</span><strong>Hayvonlar va qushlar</strong><small>20 ta tanishuv kartochkasi</small></button>
+      <button class="tile" onclick="openFoods()"><span class="emoji">🍎</span><strong>Meva va oziq-ovqatlar</strong><small>20 ta mahsulot — uch tilda</small></button>
+      <button class="tile" onclick="openAlphabet()"><span class="emoji">🔤</span><strong>Yangi o‘zbek alifbosi</strong><small>28 harf va tutuq belgisi</small></button>
+      <button class="tile" onclick="openWords()"><span class="emoji">🌍</span><strong>Uch tilda so‘zlar</strong><small>O‘zbekcha, ruscha, inglizcha</small></button>
+      <button class="tile" onclick="openAchievements()"><span class="emoji">🏆</span><strong>Mening yutuqlarim</strong><small>Ballar, yulduzlar va medallar</small></button>
+    </div>
+    <div class="notice">💡 Har kuni oz-ozdan mashq qil. Har bir yangi bilim — katta yutuq!</div>
+  </main>
+
+  <section id="app" class="hidden"></section>
+
+  <footer class="footer">Har bir farzandning birinchi ustozi — otasidir. Yaxshi ota bo‘lish ilinjida Dilshod Yakubov tomonidan ishlab chiqildi.</footer>
 </div>
+
 <script>
 'use strict';
-const STORE='olimBolaYusuf_v1';
-const initial={points:0,correct:0,answered:0,achievements:[],mathLevel:{add:1,sub:1,mul:1,div:1},history:[]};
-let data;try{data=Object.assign({},initial,JSON.parse(localStorage.getItem(STORE)||'{}'));}catch(e){data={...initial};}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(data));}catch(e){toast('Saqlash imkoni bo‘lmadi. Brauzer xotirasini tekshiring.');}updateStats();}
-function updateStats(){document.getElementById('totalPoints').textContent=data.points;document.getElementById('achievementCount').textContent=data.achievements.length;document.getElementById('correctTotal').textContent=data.correct;}
-function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.style='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173f70;color:white;padding:12px 18px;border-radius:12px;z-index:10;max-width:90%;text-align:center';document.body.appendChild(el);}el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',2300);}
-function award(id,title,desc){if(!data.achievements.includes(id)){data.achievements.push(id);save();toast('🏅 Yangi yutuq: '+title+'! '+desc);}}
-function earn(n=1){data.points+=n;data.correct++;data.answered++;if(data.correct>=10)award('ten','Bilimdon','
+
+const STORE = 'olimBolaYusuf_v1';
+const initial = {
+  points: 0,
+  correct: 0,
+  answered: 0,
+  achievements: [],
+  mathLevel: { add: 1, sub: 1, mul: 1, div: 1 },
+  history: []
+};
+
+let data;
+try {
+  data = Object.assign({}, initial, JSON.parse(localStorage.getItem(STORE) || '{}'));
+} catch (e) {
+  data = Object.assign({}, initial);
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(data));
+  } catch (e) {
+    toast('Saqlash imkoni bo‘lmadi. Brauzer xotirasini tekshiring.');
+  }
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('totalPoints').textContent = data.points;
+  document.getElementById('achievementCount').textContent = data.achievements.length;
+  document.getElementById('correctTotal').textContent = data.correct;
+}
+
+function toast(msg) {
+  let el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    el.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173f70;color:white;padding:12px 18px;border-radius:12px;z-index:10;max-width:90%;text-align:center';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(function () {
+    el.style.display = 'none';
+  }, 2300);
+}
+
+function award(id, title, desc) {
+  if (!data.achievements.includes(id)) {
+    data.achievements.push(id);
+    save();
+    toast('🏅 Yangi yutuq: ' + title + '! ' + desc);
+  }
+}
+
+function earn(n) {
+  if
