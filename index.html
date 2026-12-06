@@ -9,7 +9,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="OLIM BOLA">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>OLIM BOLA — Yusuf chempion bo‘lishi uchun!</title>
 <style>
 :root{--blue:#1769d2;--deep:#104b9b;--sky:#eaf4ff;--yellow:#ffd447;--ink:#18324b;--muted:#64748b;--white:#fff;--green:#1b9b68;--red:#d84b4b;--shadow:0 8px 24px #16477b18}
@@ -91,13 +90,13 @@ button{cursor:pointer;border:0}
   <main id="home">
     <h2 class="section-title">Qaysi bo‘limni tanlaymiz?</h2>
     <div class="grid">
-      <button type="button" class="tile" onclick="openMath()"><span class="emoji">➕</span><strong>Matematika</strong><small>Qo‘shish, ayirish, ko‘paytirish, bo‘lish</small></button>
-      <button type="button" class="tile" onclick="openColors()"><span class="emoji">🎨</span><strong>Ranglar</strong><small>10 ta rang — uch tilda</small></button>
-      <button type="button" class="tile" onclick="openAnimals()"><span class="emoji">🦁</span><strong>Hayvonlar va qushlar</strong><small>20 ta tanishuv kartochkasi</small></button>
-      <button type="button" class="tile" onclick="openFoods()"><span class="emoji">🍎</span><strong>Meva va oziq-ovqatlar</strong><small>20 ta mahsulot — uch tilda</small></button>
-      <button type="button" class="tile" onclick="openAlphabet()"><span class="emoji">🔤</span><strong>Yangi o‘zbek alifbosi</strong><small>28 harf va tutuq belgisi</small></button>
-      <button type="button" class="tile" onclick="openWords()"><span class="emoji">🌍</span><strong>Uch tilda so‘zlar</strong><small>O‘zbekcha, ruscha, inglizcha</small></button>
-      <button type="button" class="tile" onclick="openAchievements()"><span class="emoji">🏆</span><strong>Mening yutuqlarim</strong><small>Ballar, yulduzlar va medallar</small></button>
+      <button type="button" class="tile" id="goMath"><span class="emoji">➕</span><strong>Matematika</strong><small>Qo‘shish, ayirish, ko‘paytirish, bo‘lish</small></button>
+      <button type="button" class="tile" id="goColors"><span class="emoji">🎨</span><strong>Ranglar</strong><small>10 ta rang — uch tilda</small></button>
+      <button type="button" class="tile" id="goAnimals"><span class="emoji">🦁</span><strong>Hayvonlar va qushlar</strong><small>20 ta tanishuv kartochkasi</small></button>
+      <button type="button" class="tile" id="goFoods"><span class="emoji">🍎</span><strong>Meva va oziq-ovqatlar</strong><small>20 ta mahsulot — uch tilda</small></button>
+      <button type="button" class="tile" id="goAlphabet"><span class="emoji">🔤</span><strong>Yangi o‘zbek alifbosi</strong><small>28 harf va tutuq belgisi</small></button>
+      <button type="button" class="tile" id="goWords"><span class="emoji">🌍</span><strong>Uch tilda so‘zlar</strong><small>O‘zbekcha, ruscha, inglizcha</small></button>
+      <button type="button" class="tile" id="goAchievements"><span class="emoji">🏆</span><strong>Mening yutuqlarim</strong><small>Ballar, yulduzlar va medallar</small></button>
     </div>
     <div class="notice">💡 Har kuni oz-ozdan mashq qil. Har bir yangi bilim — katta yutuq!</div>
   </main>
@@ -108,100 +107,5 @@ button{cursor:pointer;border:0}
 </div>
 
 <script>
-'use strict';
-const STORE = 'olimBolaYusuf_v1';
-const initial = { points: 0, correct: 0, answered: 0, achievements: [], mathLevel: { add: 1, sub: 1, mul: 1, div: 1 }, history: [] };
-let data;
-try {
-  data = Object.assign({}, initial, JSON.parse(localStorage.getItem(STORE) || '{}'));
-  data.mathLevel = Object.assign({ add: 1, sub: 1, mul: 1, div: 1 }, data.mathLevel || {});
-  data.achievements = Array.isArray(data.achievements) ? data.achievements : [];
-  data.history = Array.isArray(data.history) ? data.history : [];
-} catch (e) {
-  data = Object.assign({}, initial, { mathLevel: { add: 1, sub: 1, mul: 1, div: 1 }, achievements: [], history: [] });
-}
-
-function save() {
-  try {
-    localStorage.setItem(STORE, JSON.stringify(data));
-  } catch (e) {
-    toast('Saqlash imkoni bo‘lmadi. Brauzer xotirasini tekshiring.');
-  }
-  updateStats();
-}
-
-function updateStats() {
-  document.getElementById('totalPoints').textContent = data.points;
-  document.getElementById('achievementCount').textContent = data.achievements.length;
-  document.getElementById('correctTotal').textContent = data.correct;
-}
-
-function toast(msg) {
-  let el = document.getElementById('toast');
-  if (!el) {
-    el = document.createElement('div');
-    el.id = 'toast';
-    el.style = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173f70;color:white;padding:12px 18px;border-radius:12px;z-index:10;max-width:90%;text-align:center';
-    document.body.appendChild(el);
-  }
-  el.textContent = msg;
-  el.style.display = 'block';
-  setTimeout(() => { el.style.display = 'none'; }, 2300);
-}
-
-function award(id, title, desc) {
-  if (!data.achievements.includes(id)) {
-    data.achievements.push(id);
-    save();
-    toast('🏅 Yangi yutuq: ' + title + '! ' + desc);
-  }
-}
-
-function earn(n = 1) {
-  data.points += n;
-  data.correct++;
-  data.answered++;
-  if (data.correct >= 10) award('ten', 'Bilimdon', '10 ta to‘g‘ri javob!');
-  if (data.points >= 50) award('fifty', 'Yulduzcha', '50 ball to‘plading!');
-  if (data.points >= 100) award('hundred', 'Chempion', '100 ballga yetding!');
-  save();
-}
-
-function miss() {
-  data.answered++;
-  save();
-}
-
-function show() {
-  document.getElementById('home').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
-  document.getElementById('app').innerHTML = '';
-  window.scrollTo(0, 0);
-}
-
-function home() {
-  document.getElementById('app').classList.add('hidden');
-  document.getElementById('home').classList.remove('hidden');
-  updateStats();
-  window.scrollTo(0, 0);
-}
-
-function shell(title, content) {
-  show();
-  document.getElementById('app').innerHTML = `<div class="back"><button type="button" class="btn light" onclick="home()">← Bosh sahifa</button></div><div class="panel"><div class="topline"><h2 style="margin:0">${title}</h2></div>${content}</div>`;
-}
-
-const colors = [
-  ['🔴', 'Qizil', 'Красный', 'Red', '#e53935'],
-  ['🔵', 'Ko‘k', 'Синий', 'Blue', '#2878df'],
-  ['🟡', 'Sariq', 'Жёлтый', 'Yellow', '#ffd52e'],
-  ['🟢', 'Yashil', 'Зелёный', 'Green', '#28a65a'],
-  ['⚫', 'Qora', 'Чёрный', 'Black', '#222'],
-  ['⚪', 'Oq', 'Белый', 'White', '#fff'],
-  ['🟠', 'To‘q sariq', 'Оранжевый', 'Orange', '#ff8b22'],
-  ['🟣', 'Binafsha', 'Фиолетовый', 'Purple', '#8c55c7'],
-  ['🟤', 'Jigarrang', 'Коричневый', 'Brown', '#8b5a2b'],
-  ['🩷', 'Pushti', 'Розовый', 'Pink', '#f28ab2']
-];
-
-const animals
+document.addEventListener('DOMContentLoaded', function () {
+  var STORE = 'olimBolaYusuf_v1';
