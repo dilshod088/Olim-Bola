@@ -159,4 +159,477 @@ button{cursor:pointer;border:0}
     }
     el.textContent = msg;
     el.style.display = 'block';
-    setTimeout(function () { el.
+    setTimeout(function () { el.style.display = 'none'; }, 2300);
+  }
+
+  function award(id, title, desc) {
+    if (data.achievements.indexOf(id) === -1) {
+      data.achievements.push(id);
+      save();
+      toast('🏅 Yangi yutuq: ' + title + '! ' + desc);
+    }
+  }
+
+  function earn(n) {
+    data.points += (n || 1);
+    data.correct++;
+    data.answered++;
+    if (data.correct >= 10) award('ten', 'Bilimdon', '10 ta to‘g‘ri javob!');
+    if (data.points >= 50) award('fifty', 'Yulduzcha', '50 ball to‘plading!');
+    if (data.points >= 100) award('hundred', 'Chempion', '100 ballga yetding!');
+    save();
+  }
+
+  function miss() {
+    data.answered++;
+    save();
+  }
+
+  function goHome() {
+    document.getElementById('app').classList.add('hidden');
+    document.getElementById('home').classList.remove('hidden');
+    updateStats();
+    window.scrollTo(0, 0);
+  }
+
+  function openPanel(title, renderBody) {
+    document.getElementById('home').classList.add('hidden');
+    var app = document.getElementById('app');
+    app.classList.remove('hidden');
+    app.innerHTML = '';
+    window.scrollTo(0, 0);
+
+    var back = document.createElement('div');
+    back.className = 'back';
+    var backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'btn light';
+    backBtn.textContent = '← Bosh sahifa';
+    backBtn.addEventListener('click', goHome);
+    back.appendChild(backBtn);
+
+    var panel = document.createElement('div');
+    panel.className = 'panel';
+    panel.innerHTML = '<div class="topline"><h2 style="margin:0">' + title + '</h2></div>';
+    var content = document.createElement('div');
+    panel.appendChild(content);
+
+    app.appendChild(back);
+    app.appendChild(panel);
+    renderBody(content);
+  }
+
+  function rand(a, b) {
+    return Math.floor(Math.random() * (b - a + 1)) + a;
+  }
+
+  var colors = [
+    ['🔴', 'Qizil', 'Красный', 'Red', '#e53935'],
+    ['🔵', 'Ko‘k', 'Синий', 'Blue', '#2878df'],
+    ['🟡', 'Sariq', 'Жёлтый', 'Yellow', '#ffd52e'],
+    ['🟢', 'Yashil', 'Зелёный', 'Green', '#28a65a'],
+    ['⚫', 'Qora', 'Чёрный', 'Black', '#222'],
+    ['⚪', 'Oq', 'Белый', 'White', '#fff'],
+    ['🟠', 'To‘q sariq', 'Оранжевый', 'Orange', '#ff8b22'],
+    ['🟣', 'Binafsha', 'Фиолетовый', 'Purple', '#8c55c7'],
+    ['🟤', 'Jigarrang', 'Коричневый', 'Brown', '#8b5a2b'],
+    ['🩷', 'Pushti', 'Розовый', 'Pink', '#f28ab2']
+  ];
+
+  var animals = [
+    ['🐱', 'Mushuk', 'Кошка', 'Cat'], ['🐶', 'It', 'Собака', 'Dog'], ['🐮', 'Sigir', 'Корова', 'Cow'],
+    ['🐴', 'Ot', 'Лошадь', 'Horse'], ['🐑', 'Qo‘y', 'Овца', 'Sheep'], ['🐐', 'Echki', 'Коза', 'Goat'],
+    ['🦁', 'Sher', 'Лев', 'Lion'], ['🐯', 'Yo‘lbars', 'Тигр', 'Tiger'], ['🐘', 'Fil', 'Слон', 'Elephant'],
+    ['🦒', 'Jirafa', 'Жираф', 'Giraffe'], ['🐰', 'Quyon', 'Кролик', 'Rabbit'], ['🐻', 'Ayiq', 'Медведь', 'Bear'],
+    ['🦊', 'Tulki', 'Лиса', 'Fox'], ['🐺', 'Bo‘ri', 'Волк', 'Wolf'], ['🐵', 'Maymun', 'Обезьяна', 'Monkey'],
+    ['🐔', 'Tovuq', 'Курица', 'Hen'], ['🐓', 'Xo‘roz', 'Петух', 'Rooster'], ['🦆', 'O‘rdak', 'Утка', 'Duck'],
+    ['🦅', 'Burgut', 'Орёл', 'Eagle'], ['🦜', 'To‘tiqush', 'Попугай', 'Parrot']
+  ];
+
+  var foods = [
+    ['🍎', 'Olma', 'Яблоко', 'Apple'], ['🍐', 'Nok', 'Груша', 'Pear'], ['🍌', 'Banan', 'Банан', 'Banana'],
+    ['🍇', 'Uzum', 'Виноград', 'Grapes'], ['🍊', 'Apelsin', 'Апельсин', 'Orange'], ['🍋', 'Limon', 'Лимон', 'Lemon'],
+    ['🍉', 'Tarvuz', 'Арбуз', 'Watermelon'], ['🍓', 'Qulupnay', 'Клубника', 'Strawberry'], ['🍒', 'Gilos', 'Вишня', 'Cherry'],
+    ['🍑', 'Shaftoli', 'Персик', 'Peach'], ['🥭', 'Mango', 'Манго', 'Mango'], ['🍍', 'Ananas', 'Ананас', 'Pineapple'],
+    ['🍅', 'Pomidor', 'Помидор', 'Tomato'], ['🥒', 'Bodring', 'Огурец', 'Cucumber'], ['🥕', 'Sabzi', 'Морковь', 'Carrot'],
+    ['🥔', 'Kartoshka', 'Картофель', 'Potato'], ['🧅', 'Piyoz', 'Лук', 'Onion'], ['🍞', 'Non', 'Хлеб', 'Bread'],
+    ['🥛', 'Sut', 'Молоко', 'Milk'], ['🍯', 'Asal', 'Мёд', 'Honey'], ['🟠', 'Xurmo', 'Хурма', 'Persimmon'],
+    ['🌴', 'Finik', 'Финик', 'Date']
+  ];
+
+  var words = animals.slice(0, 15).concat(foods.slice(0, 15), [
+    ['🚗', 'Mashina', 'Машина', 'Car'], ['🏠', 'Uy', 'Дом', 'House'], ['📚', 'Kitob', 'Книга', 'Book'],
+    ['☀️', 'Quyosh', 'Солнце', 'Sun'], ['🌙', 'Oy', 'Луна', 'Moon'], ['🌳', 'Daraxt', 'Дерево', 'Tree'],
+    ['💧', 'Suv', 'Вода', 'Water'], ['❤️', 'Yurak', 'Сердце', 'Heart']
+  ]);
+
+  var alphabet = [
+    ['A', 'a', 'a', 'Anor 🍎'], ['B', 'b', 'be', 'Baliq 🐟'], ['D', 'd', 'de', 'Daraxt 🌳'],
+    ['E', 'e', 'e', 'Eshik 🚪'], ['F', 'f', 'fe', 'Fil 🐘'], ['G', 'g', 'ge', 'Gul 🌷'],
+    ['Ğ', 'ğ', 'ğe', 'Ğalaba 🏆 • bağ 🌿'], ['H', 'h', 'he', 'Havo 🌤️'], ['I', 'i', 'i', 'Ilon 🐍'],
+    ['J', 'j', 'je', 'Jo‘ja 🐥'], ['K', 'k', 'ka', 'Kitob 📚'], ['L', 'l', 'el', 'Lola 🌷'],
+    ['M', 'm', 'em', 'Mushuk 🐱'], ['N', 'n', 'en', 'Non 🍞'], ['O', 'o', 'o', 'Ona 👩'],
+    ['Ö', 'ö', 'ö', 'Özbek 🇺🇿 • köl 🌊'], ['P', 'p', 'pe', 'Paxta ☁️'], ['Q', 'q', 'qe', 'Qalam ✏️'],
+    ['R', 'r', 'er', 'Raketa 🚀'], ['S', 's', 'es', 'Suv 💧'], ['Ş', 'ş', 'şe', 'Şahar 🏙️ • şam 🕯️'],
+    ['Ç', 'ç', 'çe', 'Çoy ☕ • keça 🌙'], ['T', 't', 'te', 'Tog‘ ⛰️'], ['U', 'u', 'u', 'Uzum 🍇'],
+    ['V', 'v', 've', 'Velosiped 🚲'], ['X', 'x', 'xe', 'Xat ✉️'], ['Y', 'y', 'ye', 'Yulduz ⭐'],
+    ['Z', 'z', 'ze', 'Zebra 🦓']
+  ];
+
+  var opNames = {
+    add: 'Qo‘shish (+)',
+    sub: 'Ayirish (−)',
+    mul: 'Ko‘paytirish (×)',
+    div: 'Bo‘lish (÷)'
+  };
+
+  function openColors() {
+    openPanel('🎨 Ranglar', function (body) {
+      body.innerHTML = '<p class="muted">Rang kartochkasini bosib, uch tildagi nomini o‘rgan.</p><div class="cards" id="cCards"></div><div id="cDetail"></div><hr><button type="button" class="btn yellow" id="cQuizBtn">🎯 Ranglar testi</button>';
+      var wrap = document.getElementById('cCards');
+      var det = document.getElementById('cDetail');
+      colors.forEach(function (c) {
+        var card = document.createElement('div');
+        card.className = 'learn-card';
+        var bdr = c[1] === 'Oq' ? 'border:2px solid #cbd5e1;' : '';
+        card.innerHTML = '<div class="swatch" style="background:' + c[4] + ';' + bdr + '"></div><strong>' + c[1] + '</strong>';
+        card.addEventListener('click', function () {
+          det.innerHTML = '<div class="detail"><div class="swatch" style="background:' + c[4] + ';max-width:180px;margin:0 auto 12px"></div><b>' + c[1] + '</b> • ' + c[2] + ' • ' + c[3] + '</div>';
+        });
+        wrap.appendChild(card);
+      });
+      document.getElementById('cQuizBtn').addEventListener('click', function () { startQuiz('color', colors); });
+    });
+  }
+
+  function openDeck(title, list, note) {
+    openPanel(title, function (body) {
+      body.innerHTML = '<p class="muted">' + note + '</p><div class="cards" id="dCards"></div><div id="dDetail"></div>';
+      var wrap = document.getElementById('dCards');
+      var det = document.getElementById('dDetail');
+      list.forEach(function (x) {
+        var card = document.createElement('div');
+        card.className = 'learn-card';
+        card.innerHTML = '<div class="emoji">' + x[0] + '</div><strong>' + x[1] + '</strong><small>' + x[2] + ' • ' + x[3] + '</small>';
+        card.addEventListener('click', function () {
+          det.innerHTML = '<div class="detail"><div style="font-size:55px">' + x[0] + '</div><b>' + x[1] + '</b><br>🇷🇺 ' + x[2] + '<br>🇬🇧 ' + x[3] + '</div>';
+        });
+        wrap.appendChild(card);
+      });
+    });
+  }
+
+  function openAlphabet() {
+    openPanel('🔤 Yangi o‘zbek alifbosi', function (body) {
+      body.innerHTML =
+        '<div class="notice"><b>Rasmiy ma’lumot:</b> O‘RQ–1184-son qonun 2026-yil 21-oktabrda qabul qilingan. Yangi alifbo 28 ta harf va ʼ tutuq belgisidan iborat. Qonun 2027-yil 22-aprelda kuchga kiradi. Ungacha avvalgi yozuv ham amalda qo‘llanadi.</div>' +
+        '<p class="muted">Har bir harfni bosib, uning nomi, misoli va izohini ko‘r.</p>' +
+        '<div class="cards" id="aCards"></div>' +
+        '<div class="letter-card" style="margin-top:12px" id="aApos"><div class="letter">ʼ</div><b>Tutuq belgisi</b><p>Harf emas, alohida belgi.</p></div>' +
+        '<div id="aDetail"></div>' +
+        '<div class="notice">Ng alifboda alohida harf emas. Masalan, <b>tong</b>, <b>keng</b>, <b>ming</b> so‘zlarida N va G ketma-ket keladi.</div>' +
+        '<p class="muted">Eslatma: misol so‘zlar yangi harf shakllarini ko‘rsatish uchun soddalashtirilgan o‘quv misollaridir.</p>';
+
+      var wrap = document.getElementById('aCards');
+      var det = document.getElementById('aDetail');
+      var notes = {
+        'Ğ': 'Bu harf o‘zbek tilidagi alohida tovushni ifodalaydi.',
+        'Ö': 'Bu harf o‘zbek tilidagi alohida tovushni ifodalaydi.',
+        'Ş': 'Bu harf alohida undosh tovushni ifodalaydi.',
+        'Ç': 'Bu harf alohida undosh tovushni ifodalaydi.'
+      };
+
+      alphabet.forEach(function (a) {
+        var card = document.createElement('div');
+        card.className = 'letter-card';
+        card.innerHTML = '<div class="letter">' + a[0] + ' ' + a[1] + '</div><small>' + a[3] + '</small>';
+        card.addEventListener('click', function () {
+          var tip = notes[a[0]] || 'Bu harf so‘zlarni yozishda ishlatiladi. Misol so‘zni ovoz chiqarib aytib ko‘r!';
+          det.innerHTML = '<div class="detail"><div class="letter">' + a[0] + ' ' + a[1] + '</div><b>Harf nomi:</b> ' + a[2] + '<br><b>Misol:</b> ' + a[3] + '<p>' + tip + '</p></div>';
+        });
+        wrap.appendChild(card);
+      });
+
+      document.getElementById('aApos').addEventListener('click', function () {
+        det.innerHTML = '<div class="detail"><div class="letter">ʼ</div><b>Tutuq belgisi</b><p>Bu harf emas. So‘z yozilishida ishlatiladigan maxsus belgi.</p></div>';
+      });
+    });
+  }
+
+  function openWords() {
+    openPanel('🌍 Uch tilda so‘zlar', function (body) {
+      body.innerHTML = '<p class="muted">So‘z kartochkasini bosib tarjimalarini ko‘r yoki testni boshlagin.</p><div class="cards" id="wCards"></div><div id="wDetail"></div><hr><button type="button" class="btn yellow" id="wQuizBtn">🧠 So‘zlar testi</button>';
+      var wrap = document.getElementById('wCards');
+      var det = document.getElementById('wDetail');
+      words.forEach(function (w) {
+        var card = document.createElement('div');
+        card.className = 'learn-card';
+        card.innerHTML = '<div class="emoji">' + w[0] + '</div><strong>' + w[1] + '</strong><small>' + w[2] + '</small>';
+        card.addEventListener('click', function () {
+          det.innerHTML = '<div class="detail"><div style="font-size:45px">' + w[0] + '</div><b>🇺🇿 ' + w[1] + '</b><br>🇷🇺 ' + w[2] + '<br>🇬🇧 ' + w[3] + '</div>';
+        });
+        wrap.appendChild(card);
+      });
+      document.getElementById('wQuizBtn').addEventListener('click', function () { startQuiz('word', words); });
+    });
+  }
+
+  function openMath() {
+    openPanel('➕ Matematika', function (body) {
+      body.innerHTML = '<p class="muted">Amalni tanla. Har bosqichda 10 ta savol bo‘ladi.</p><div class="grid" id="mGrid"></div>';
+      var grid = document.getElementById('mGrid');
+      var icons = { add: '➕', sub: '➖', mul: '✖️', div: '➗' };
+      Object.keys(opNames).forEach(function (k) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tile';
+        btn.innerHTML = '<span class="emoji">' + icons[k] + '</span><strong>' + opNames[k] + '</strong><small>Bosqich: ' + data.mathLevel[k] + '</small>';
+        btn.addEventListener('click', function () { runMath(k, data.mathLevel[k] || 1, 0, 0); });
+        grid.appendChild(btn);
+      });
+    });
+  }
+
+  function runMath(type, level, index, score) {
+    var a, b, ans;
+    var max = Math.min(10 + level * 5, 50);
+    if (type === 'add') { a = rand(1, max); b = rand(1, max); ans = a + b; }
+    else if (type === 'sub') { a = rand(1, max); b = rand(1, a); ans = a - b; }
+    else if (type === 'mul') { var cap = Math.min(5 + level, 12); a = rand(1, cap); b = rand(1, Math.min(10, cap)); ans = a * b; }
+    else { b = rand(1, Math.min(10, level + 3)); ans = rand(1, Math.min(10, level + 3)); a = b * ans; }
+
+    var sym = { add: '+', sub: '−', mul: '×', div: '÷' }[type];
+    var locked = false;
+
+    openPanel('🧮 ' + opNames[type], function (body) {
+      body.innerHTML =
+        '<div class="topline"><b>Bosqich ' + level + '</b><span>Savol ' + (index + 1) + '/10 • Ball ' + score + '</span></div>' +
+        '<div class="progress"><i style="width:' + (index * 10) + '%"></i></div>' +
+        '<div class="question">' + a + ' ' + sym + ' ' + b + ' = ?</div>' +
+        '<div class="answer-row"><input id="mInput" type="number" inputmode="numeric" placeholder="Javob"><button type="button" class="btn" id="mCheck">Tekshirish</button></div>' +
+        '<div id="mFb" class="feedback"></div>' +
+        '<div class="topline"><button type="button" class="btn light" id="mHint">💡 Maslahat</button><button type="button" id="mNext" class="btn yellow hidden">Keyingi savol →</button></div>';
+
+      var inp = document.getElementById('mInput');
+      var chk = document.getElementById('mCheck');
+      var hnt = document.getElementById('mHint');
+      var nxt = document.getElementById('mNext');
+      var fb = document.getElementById('mFb');
+
+      function checkNow() {
+        if (locked) return;
+        if (inp.value.trim() === '') { toast('Javobni yoz.'); return; }
+        locked = true;
+        if (Number(inp.value) === ans) {
+          score++;
+          earn(2);
+          fb.className = 'feedback good';
+          fb.textContent = '🎉 Barakalla! To‘g‘ri javob! +2 ball';
+        } else {
+          miss();
+          fb.className = 'feedback bad';
+          fb.textContent = 'Yana urinib ko‘ramiz! To‘g‘ri javob: ' + ans;
+        }
+        inp.disabled = true;
+        nxt.classList.remove('hidden');
+      }
+
+      chk.addEventListener('click', checkNow);
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') checkNow(); });
+
+      hnt.addEventListener('click', function () {
+        var s = '';
+        if (type === 'add') s = a + ' ga ' + b + ' ni qo‘sh.';
+        if (type === 'sub') s = a + ' dan ' + b + ' ni ayir.';
+        if (type === 'mul') s = a + ' ni ' + b + ' marta qo‘shish deb o‘yla.';
+        if (type === 'div') s = 'Qaysi sonni ' + b + ' ga ko‘paytirsak ' + a + ' bo‘ladi?';
+        toast('Maslahat: ' + s);
+      });
+
+      nxt.addEventListener('click', function () {
+        if (index < 9) {
+          runMath(type, level, index + 1, score);
+        } else {
+          data.history.push({ type: type, level: level, score: score, date: new Date().toISOString() });
+          if (score >= 7) {
+            data.mathLevel[type] = level + 1;
+            award('math_' + type + '_' + level, 'Matematika bosqichi', 'Keyingi bosqich ochildi!');
+          }
+          save();
+          openPanel('🏆 Bosqich yakunlandi', function (endBody) {
+            var medal = score >= 8 ? '🥇' : (score >= 5 ? '🥈' : '🌟');
+            var msg = score >= 7 ? 'Ajoyib! Keyingi bosqich ochildi.' : 'Yaxshi harakat! Yana mashq qilib ko‘r.';
+            endBody.innerHTML =
+              '<div style="text-align:center"><div class="medal">' + medal + '</div>' +
+              '<h2>' + score + '/10 to‘g‘ri javob!</h2>' +
+              '<p>' + (score * 10) + '% natija • ' + (score * 2) + ' ball</p>' +
+              '<p>' + msg + '</p>' +
+              '<button type="button" class="btn" id="mChoose">Boshqa amalni tanlash</button> ' +
+              '<button type="button" class="btn light" id="mRetry">Qayta mashq qilish</button></div>';
+            document.getElementById('mChoose').addEventListener('click', openMath);
+            document.getElementById('mRetry').addEventListener('click', function () { runMath(type, data.mathLevel[type] || 1, 0, 0); });
+          });
+        }
+      });
+
+      inp.focus();
+    });
+  }
+
+  function startQuiz(kind, list) {
+    var items = [];
+    for (var i = 0; i < 10; i++) {
+      var correct = list[rand(0, list.length - 1)];
+      var opts = [correct];
+      while (opts.length < 4) {
+        var x = list[rand(0, list.length - 1)];
+        if (opts.indexOf(x) === -1) opts.push(x);
+      }
+      opts.sort(function () { return Math.random() - 0.5; });
+      items.push({ correct: correct, opts: opts });
+    }
+    runQuizStep(kind, list, items, 0, 0);
+  }
+
+  function runQuizStep(kind, list, items, idx, score) {
+    var q = items[idx];
+    var c = q.correct;
+    var prompt, answer, options;
+
+    if (kind === 'color') {
+      prompt = c[1] + ' rangini top!';
+      answer = c[1];
+      options = q.opts.map(function (x) { return { label: x[1], value: x[1], color: x[4] }; });
+    } else {
+      var mode = idx % 3;
+      if (mode === 0) prompt = '“' + c[1] + '” so‘zining inglizchasini top.';
+      else if (mode === 1) prompt = '“' + c[3] + '” so‘zining o‘zbekchasini top.';
+      else prompt = '“' + c[2] + '” so‘zining o‘zbekchasini top.';
+      answer = mode === 0 ? c[3] : c[1];
+      options = q.opts.map(function (x) {
+        var v = mode === 0 ? x[3] : x[1];
+        return { label: v, value: v, color: '' };
+      });
+    }
+
+    var locked = false;
+    var title = kind === 'color' ? '🎨 Ranglar testi' : '🌍 Uch til testi';
+
+    openPanel(title, function (body) {
+      body.innerHTML =
+        '<div class="topline"><b>Savol ' + (idx + 1) + '/10</b><span>To‘g‘ri: ' + score + '</span></div>' +
+        '<div class="progress"><i style="width:' + (idx * 10) + '%"></i></div>' +
+        '<div class="question" style="font-size:27px">' + prompt + '</div>' +
+        '<div class="quiz-options" id="qOpts"></div>' +
+        '<div id="qFb" class="feedback"></div>' +
+        '<button type="button" id="qNext" class="btn yellow hidden">Keyingi →</button>';
+
+      var optsWrap = document.getElementById('qOpts');
+      var fb = document.getElementById('qFb');
+      var nxt = document.getElementById('qNext');
+
+      options.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        if (o.color) {
+          b.innerHTML = '<span style="display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;background:' + o.color + ';border:1px solid #aaa;margin-right:6px"></span>' + o.label;
+        } else {
+          b.textContent = o.label;
+        }
+        b.addEventListener('click', function () {
+          if (locked) return;
+          locked = true;
+          if (o.value === answer) {
+            score++;
+            earn(1);
+            fb.className = 'feedback good';
+            fb.textContent = 'To‘g‘ri! +1 ball';
+          } else {
+            miss();
+            fb.className = 'feedback bad';
+            fb.textContent = 'To‘g‘ri javob: ' + answer;
+          }
+          optsWrap.querySelectorAll('button').forEach(function (btn) { btn.disabled = true; });
+          nxt.classList.remove('hidden');
+        });
+        optsWrap.appendChild(b);
+      });
+
+      nxt.addEventListener('click', function () {
+        if (idx < 9) {
+          runQuizStep(kind, list, items, idx + 1, score);
+        } else {
+          if (score >= 7) award(kind + '_quiz', 'Test bilimdoni', 'Testda 7 yoki undan ko‘p to‘g‘ri javob!');
+          openPanel('🎉 Test yakunlandi', function (endBody) {
+            var medal = score >= 8 ? '🏆' : '⭐';
+            var msg = score >= 7 ? 'Zo‘r natija!' : 'Mashq qilishda davom et!';
+            endBody.innerHTML =
+              '<div style="text-align:center"><div class="medal">' + medal + '</div>' +
+              '<h2>' + score + '/10</h2>' +
+              '<p>' + msg + '</p>' +
+              '<button type="button" class="btn" id="qRetry">Qayta test</button></div>';
+            document.getElementById('qRetry').addEventListener('click', function () { startQuiz(kind, list); });
+          });
+        }
+      });
+    });
+  }
+
+  function openAchievements() {
+    openPanel('🏆 Mening yutuqlarim', function (body) {
+      var list = [
+        ['ten', '🌟', 'Bilimdon', '10 ta to‘g‘ri javob'],
+        ['fifty', '⭐', 'Yulduzcha', '50 ball'],
+        ['hundred', '🏆', 'Chempion', '100 ball'],
+        ['math_add_1', '🧮', 'Qo‘shish (+)', '1-bosqichni 7+ ball bilan tugatish'],
+        ['math_sub_1', '🧮', 'Ayirish (−)', '1-bosqichni 7+ ball bilan tugatish'],
+        ['math_mul_1', '🧮', 'Ko‘paytirish (×)', '1-bosqichni 7+ ball bilan tugatish'],
+        ['math_div_1', '🧮', 'Bo‘lish (÷)', '1-bosqichni 7+ ball bilan tugatish'],
+        ['color_quiz', '🎨', 'Rang bilimdoni', 'Rang testida 7+ ball'],
+        ['word_quiz', '🌍', 'So‘z bilimdoni', 'So‘z testida 7+ ball']
+      ];
+
+      var cardsHtml = list.map(function (a) {
+        var done = data.achievements.indexOf(a[0]) !== -1;
+        return '<div class="learn-card"><div class="emoji">' + (done ? a[1] : '🔒') + '</div>' +
+          '<strong>' + a[2] + '</strong><small>' + a[3] + (done ? ' ✓' : '') + '</small></div>';
+      }).join('');
+
+      body.innerHTML =
+        '<h3>Jami ball: ' + data.points + ' ⭐</h3>' +
+        '<p>To‘g‘ri javoblar: ' + data.correct + ' • Jami javoblar: ' + data.answered + '</p>' +
+        '<div class="cards">' + cardsHtml + '</div>' +
+        '<div class="notice">Ballar va yutuqlar ushbu brauzerning localStorage xotirasida saqlanadi.</div>' +
+        '<button type="button" class="btn red" id="resetProgBtn">Natijalarni tozalash</button>';
+
+      document.getElementById('resetProgBtn').addEventListener('click', function () {
+        if (confirm('Barcha ballar, bosqichlar va yutuqlar o‘chirilsinmi?')) {
+          data = { points: 0, correct: 0, answered: 0, achievements: [], mathLevel: { add: 1, sub: 1, mul: 1, div: 1 }, history: [] };
+          save();
+          openAchievements();
+        }
+      });
+    });
+  }
+
+  document.getElementById('goMath').addEventListener('click', openMath);
+  document.getElementById('goColors').addEventListener('click', openColors);
+  document.getElementById('goAnimals').addEventListener('click', function () {
+    openDeck('🦁 Hayvonlar va qushlar', animals, 'Hayvon yoki qush kartochkasini bos.');
+  });
+  document.getElementById('goFoods').addEventListener('click', function () {
+    openDeck('🍎 Meva va oziq-ovqatlar', foods, 'Xurmo — persimmon, Finik — date. Ular ikki xil mahsulot.');
+  });
+  document.getElementById('goAlphabet').addEventListener('click', openAlphabet);
+  document.getElementById('goWords').addEventListener('click', openWords);
+  document.getElementById('goAchievements').addEventListener('click', openAchievements);
+
+  updateStats();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
