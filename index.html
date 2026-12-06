@@ -107,5 +107,56 @@ button{cursor:pointer;border:0}
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
   var STORE = 'olimBolaYusuf_v1';
+  var data = {
+    points: 0,
+    correct: 0,
+    answered: 0,
+    achievements: [],
+    mathLevel: { add: 1, sub: 1, mul: 1, div: 1 },
+    history: []
+  };
+
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        data.points = Number(parsed.points) || 0;
+        data.correct = Number(parsed.correct) || 0;
+        data.answered = Number(parsed.answered) || 0;
+        if (Array.isArray(parsed.achievements)) data.achievements = parsed.achievements;
+        if (parsed.mathLevel && typeof parsed.mathLevel === 'object') {
+          data.mathLevel.add = Number(parsed.mathLevel.add) || 1;
+          data.mathLevel.sub = Number(parsed.mathLevel.sub) || 1;
+          data.mathLevel.mul = Number(parsed.mathLevel.mul) || 1;
+          data.mathLevel.div = Number(parsed.mathLevel.div) || 1;
+        }
+        if (Array.isArray(parsed.history)) data.history = parsed.history;
+      }
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {}
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('totalPoints').textContent = data.points;
+    document.getElementById('achievementCount').textContent = data.achievements.length;
+    document.getElementById('correctTotal').textContent = data.correct;
+  }
+
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast';
+      el.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173f70;color:white;padding:12px 18px;border-radius:12px;z-index:10;max-width:90%;text-align:center';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(function () { el.
