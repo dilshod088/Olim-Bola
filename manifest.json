@@ -1,0 +1,32 @@
+{
+  "name": "OLIM BOLA — Yusuf chempion bo‘lishi uchun!",
+  "short_name": "OLIM BOLA",
+  "description": "O‘yna, o‘rgan, kashf et! Offline ta’limiy ilova.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#edf6ff",
+  "theme_color": "#1769d2",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
