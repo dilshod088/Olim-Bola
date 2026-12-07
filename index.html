@@ -94,7 +94,9 @@ button{cursor:pointer;border:0}
       <button type="button" class="tile" id="goColors"><span class="emoji">🎨</span><strong>Ranglar</strong><small>10 ta rang — uch tilda</small></button>
       <button type="button" class="tile" id="goAnimals"><span class="emoji">🦁</span><strong>Hayvonlar va qushlar</strong><small>20 ta tanishuv kartochkasi</small></button>
       <button type="button" class="tile" id="goFoods"><span class="emoji">🍎</span><strong>Meva va oziq-ovqatlar</strong><small>20 ta mahsulot — uch tilda</small></button>
-      <button type="button" class="tile" id="goAlphabet"><span class="emoji">🔤</span><strong>Yangi o‘zbek alifbosi</strong><small>28 harf va tutuq belgisi</small></button>
+      <button type="button" class="tile" id="goAlphabet"><span class="emoji">🔤</span><strong>Yangi özbek alifbosi</strong><small>28 harf va tutuq belgisi</small></button>
+      <button type="button" class="tile" id="goArabicAlphabet"><span class="emoji">🕌</span><strong>Arab alifbosi</strong><small>28 harf — nomi va o‘qilishi</small></button>
+      <button type="button" class="tile" id="goEnglishAlphabet"><span class="emoji">🇬🇧</span><strong>Ingliz alifbosi</strong><small>26 harf — nomi va o‘qilishi</small></button>
       <button type="button" class="tile" id="goWords"><span class="emoji">🌍</span><strong>Uch tilda so‘zlar</strong><small>O‘zbekcha, ruscha, inglizcha</small></button>
       <button type="button" class="tile" id="goAchievements"><span class="emoji">🏆</span><strong>Mening yutuqlarim</strong><small>Ballar, yulduzlar va medallar</small></button>
     </div>
@@ -103,7 +105,7 @@ button{cursor:pointer;border:0}
 
   <section id="app" class="hidden"></section>
 
-  <footer class="footer">Har bir farzandning birinchi ustozi — otasidir. Yaxshi ota bo‘lish ilinjida Dilshod Yakubov tomonidan ishlab chiqildi.</footer>
+  <footer class="footer">Har bir farzandning birinchi ustozi — otasidir. Yaxshi ota bölish ilinjida Dilshod Yakubov tomonidan ishlab chiqildi.</footer>
 </div>
 
 <script>
@@ -225,15 +227,15 @@ button{cursor:pointer;border:0}
 
   var colors = [
     ['🔴', 'Qizil', 'Красный', 'Red', '#e53935'],
-    ['🔵', 'Ko‘k', 'Синий', 'Blue', '#2878df'],
+    ['🔵', 'Kök', 'Синий', 'Blue', '#2878df'],
     ['🟡', 'Sariq', 'Жёлтый', 'Yellow', '#ffd52e'],
-    ['🟢', 'Yashil', 'Зелёный', 'Green', '#28a65a'],
+    ['🟢', 'Yaşil', 'Зелёный', 'Green', '#28a65a'],
     ['⚫', 'Qora', 'Чёрный', 'Black', '#222'],
     ['⚪', 'Oq', 'Белый', 'White', '#fff'],
-    ['🟠', 'To‘q sariq', 'Оранжевый', 'Orange', '#ff8b22'],
-    ['🟣', 'Binafsha', 'Фиолетовый', 'Purple', '#8c55c7'],
+    ['🟠', 'Töq sariq', 'Оранжевый', 'Orange', '#ff8b22'],
+    ['🟣', 'Binafşa', 'Фиолетовый', 'Purple', '#8c55c7'],
     ['🟤', 'Jigarrang', 'Коричневый', 'Brown', '#8b5a2b'],
-    ['🩷', 'Pushti', 'Розовый', 'Pink', '#f28ab2']
+    ['🩷', 'Puşti', 'Розовый', 'Pink', '#f28ab2']
   ];
 
   var animals = [
@@ -264,23 +266,86 @@ button{cursor:pointer;border:0}
   ]);
 
   var alphabet = [
-    ['A', 'a', 'a', 'Anor 🍎'], ['B', 'b', 'be', 'Baliq 🐟'], ['D', 'd', 'de', 'Daraxt 🌳'],
-    ['E', 'e', 'e', 'Eshik 🚪'], ['F', 'f', 'fe', 'Fil 🐘'], ['G', 'g', 'ge', 'Gul 🌷'],
-    ['Ğ', 'ğ', 'ğe', 'Ğalaba 🏆 • bağ 🌿'], ['H', 'h', 'he', 'Havo 🌤️'], ['I', 'i', 'i', 'Ilon 🐍'],
-    ['J', 'j', 'je', 'Jo‘ja 🐥'], ['K', 'k', 'ka', 'Kitob 📚'], ['L', 'l', 'el', 'Lola 🌷'],
-    ['M', 'm', 'em', 'Mushuk 🐱'], ['N', 'n', 'en', 'Non 🍞'], ['O', 'o', 'o', 'Ona 👩'],
-    ['Ö', 'ö', 'ö', 'Özbek 🇺🇿 • köl 🌊'], ['P', 'p', 'pe', 'Paxta ☁️'], ['Q', 'q', 'qe', 'Qalam ✏️'],
-    ['R', 'r', 'er', 'Raketa 🚀'], ['S', 's', 'es', 'Suv 💧'], ['Ş', 'ş', 'şe', 'Şahar 🏙️ • şam 🕯️'],
-    ['Ç', 'ç', 'çe', 'Çoy ☕ • keça 🌙'], ['T', 't', 'te', 'Tog‘ ⛰️'], ['U', 'u', 'u', 'Uzum 🍇'],
-    ['V', 'v', 've', 'Velosiped 🚲'], ['X', 'x', 'xe', 'Xat ✉️'], ['Y', 'y', 'ye', 'Yulduz ⭐'],
-    ['Z', 'z', 'ze', 'Zebra 🦓']
+    ['A', 'a', 'a', 'Ari 🐝'], ['B', 'b', 'b', 'Baliq 🐟'], ['D', 'd', 'd', 'Delfin 🐬'],
+    ['E', 'e', 'e', 'Eçki 🐐'], ['F', 'f', 'f', 'Fil 🐘'], ['G', 'g', 'g', 'Gamburger 🍔'],
+    ['Ğ', 'ğ', 'ğ', 'Ğoz 🪿'], ['H', 'h', 'h', 'Havo 🌤️'], ['I', 'i', 'i', 'Ilon 🐍'],
+    ['J', 'j', 'j', 'Jöja 🐥'], ['K', 'k', 'k', 'Kapalak 🦋'], ['L', 'l', 'l', 'Lola 🌷'],
+    ['M', 'm', 'm', 'Muşuk 🐱'], ['N', 'n', 'n', 'Non 🍞'], ['O', 'o', 'o', 'Olma 🍏'],
+    ['Ö', 'ö', 'ö', 'Ördak 🦆'], ['P', 'p', 'p', 'Paşşa 🪰'], ['Q', 'q', 'q', 'Qalam ✏️'],
+    ['R', 'r', 'r', 'Raketa 🚀'], ['S', 's', 's', 'Samalyot ✈️'], ['Ş', 'ş', 'ş', 'Şer 🦁'],
+    ['Ç', 'ç', 'ç', 'Çoynak 🫖'], ['T', 't', 't', 'Tarvuz 🍉'], ['U', 'u', 'u', 'Uzum 🍇'],
+    ['V', 'v', 'v', 'Velosiped 🚲'], ['X', 'x', 'x', 'Xöroz 🐓'], ['Y', 'y', 'y', 'Yulduz ⭐'],
+    ['Z', 'z', 'z', 'Zebra 🦓']
+  ];
+
+  // Arab alifbosi: harf, harf nomi, o‘qilishiga yaqin tovush, misol.
+  // Ayrim arab tovushlarining o‘zbek tilida aynan teng muqobili yo‘q.
+  var arabicAlphabet = [
+    ['ا', 'Alif', 'a / ā (harakatga qarab)', 'أَسَد — asad (sher)'],
+    ['ب', 'Ba', 'b', 'بَاب — baab (eshik)'],
+    ['ت', 'Ta', 't', 'تِين — tiin (anjir)'],
+    ['ث', 'Sa (tha)', 'inglizcha “think” dagi th ga yaqin', 'ثَوْب — thawb (kiyim)'],
+    ['ج', 'Jim', 'j', 'جَمَل — jamal (tuya)'],
+    ['ح', 'Ha', 'bo‘g‘izdan chiqadigan kuchli h', 'حَلِيب — haliib (sut)'],
+    ['خ', 'Xo', 'x', 'خُبْز — xubz (non)'],
+    ['د', 'Dal', 'd', 'دَار — daar (uy)'],
+    ['ذ', 'Zal (dhal)', 'inglizcha “this” dagi th ga yaqin', 'ذَهَب — dhahab (oltin)'],
+    ['ر', 'Ro', 'r', 'رَجُل — rajul (erkak)'],
+    ['ز', 'Zay', 'z', 'زَيْت — zayt (moy)'],
+    ['س', 'Sin', 's', 'سَمَك — samak (baliq)'],
+    ['ش', 'Shin', 'sh', 'شَمْس — shams (quyosh)'],
+    ['ص', 'Sod', 'qalin, chuqur s', 'صَبْر — sabr (sabr)'],
+    ['ض', 'Dod', 'qalin, chuqur d', 'ضَوْء — daw’ (yorug‘lik)'],
+    ['ط', 'To', 'qalin, chuqur t', 'طِين — tiin (loy)'],
+    ['ظ', 'Zo (ẓa)', 'qalin z; ayrim talaffuzlarda th ga yaqin', 'ظِلّ — zill (soya)'],
+    ['ع', 'Ayn', 'bo‘g‘izdan hosil bo‘ladigan maxsus tovush', 'عَيْن — ayn (ko‘z/buloq)'],
+    ['غ', 'G‘ayn', 'g‘/gh, bo‘g‘izga yaqin', 'غُرَاب — ghuraab (qarg‘a)'],
+    ['ف', 'Fa', 'f', 'فِيل — fiil (fil)'],
+    ['ق', 'Qof', 'chuqur q', 'قَلَم — qalam (qalam)'],
+    ['ك', 'Kaf', 'k', 'كَلْب — kalb (it)'],
+    ['ل', 'Lam', 'l', 'لَيْل — layl (tun)'],
+    ['م', 'Mim', 'm', 'مَاء — maa’ (suv)'],
+    ['ن', 'Nun', 'n', 'نُور — nuur (nur)'],
+    ['ه', 'Ha', 'yengil h', 'هِلَال — hilaal (hilol)'],
+    ['و', 'Vov (waw)', 'w yoki u/uu', 'وَرْد — ward (atirgul)'],
+    ['ي', 'Ya', 'y yoki i/ii', 'يَد — yad (qo‘l)']
+  ];
+
+  // Ingliz harflarining nomi va keng tarqalgan tovush namunasi.
+  var englishAlphabet = [
+    ['A','a','ey','/æ/ — apple (eppl)'],
+    ['B','b','bii','/b/ — ball (bool)'],
+    ['C','c','sii','/k/ — cat (ket); /s/ — city (siti)'],
+    ['D','d','dii','/d/ — dog (dog)'],
+    ['E','e','ii','/e/ — egg (eg)'],
+    ['F','f','ef','/f/ — fish (fish)'],
+    ['G','g','jii','/g/ — go (gou); /dʒ/ — giant (jayent)'],
+    ['H','h','eych','/h/ — hat (het)'],
+    ['I','i','ay','/ɪ/ — ink (ink); /aɪ/ — ice (ays)'],
+    ['J','j','jey','/dʒ/ — jam (jem)'],
+    ['K','k','key','/k/ — kite (kayt)'],
+    ['L','l','el','/l/ — lion (layən)'],
+    ['M','m','em','/m/ — moon (muun)'],
+    ['N','n','en','/n/ — nest (nest)'],
+    ['O','o','ou','/ɒ/ — hot (hot); /oʊ/ — home (houm)'],
+    ['P','p','pii','/p/ — pen (pen)'],
+    ['Q','q','kyu','odatda /kw/ — queen (kwiin)'],
+    ['R','r','aar','/r/ — red (red)'],
+    ['S','s','es','/s/ — sun (san)'],
+    ['T','t','tii','/t/ — top (top)'],
+    ['U','u','yu','/ʌ/ — cup (kap); /juː/ — use (yuuz)'],
+    ['V','v','vii','/v/ — van (ven)'],
+    ['W','w','dabl-yu','/w/ — water (woter)'],
+    ['X','x','eks','/ks/ — box (boks)'],
+    ['Y','y','way','/j/ — yes (yes)'],
+    ['Z','z','zed (Brit.) / zii (Amer.)','/z/ — zoo (zuu)']
   ];
 
   var opNames = {
-    add: 'Qo‘shish (+)',
-    sub: 'Ayirish (−)',
-    mul: 'Ko‘paytirish (×)',
-    div: 'Bo‘lish (÷)'
+    add: 'Qöşiş (+)',
+    sub: 'Ayiriş (−)',
+    mul: 'Köpaytiriş (×)',
+    div: 'Böliş (÷)'
   };
 
   function openColors() {
@@ -320,7 +385,7 @@ button{cursor:pointer;border:0}
   }
 
   function openAlphabet() {
-    openPanel('🔤 Yangi o‘zbek alifbosi', function (body) {
+    openPanel('🔤 Yangi özbek alifbosi', function (body) {
       body.innerHTML =
         '<div class="notice"><b>Rasmiy ma’lumot:</b> O‘RQ–1184-son qonun 2026-yil 21-oktabrda qabul qilingan. Yangi alifbo 28 ta harf va ʼ tutuq belgisidan iborat. Qonun 2027-yil 22-aprelda kuchga kiradi. Ungacha avvalgi yozuv ham amalda qo‘llanadi.</div>' +
         '<p class="muted">Har bir harfni bosib, uning nomi, misoli va izohini ko‘r.</p>' +
@@ -328,7 +393,7 @@ button{cursor:pointer;border:0}
         '<div class="letter-card" style="margin-top:12px" id="aApos"><div class="letter">ʼ</div><b>Tutuq belgisi</b><p>Harf emas, alohida belgi.</p></div>' +
         '<div id="aDetail"></div>' +
         '<div class="notice">Ng alifboda alohida harf emas. Masalan, <b>tong</b>, <b>keng</b>, <b>ming</b> so‘zlarida N va G ketma-ket keladi.</div>' +
-        '<p class="muted">Eslatma: misol so‘zlar yangi harf shakllarini ko‘rsatish uchun soddalashtirilgan o‘quv misollaridir.</p>';
+        '<p class="muted">Eslatma: misol sözlar yangi harf shakllarini körsatish uchun soddalashtirilgan öquv misollaridir.</p>';
 
       var wrap = document.getElementById('aCards');
       var det = document.getElementById('aDetail');
@@ -354,6 +419,50 @@ button{cursor:pointer;border:0}
         det.innerHTML = '<div class="detail"><div class="letter">ʼ</div><b>Tutuq belgisi</b><p>Bu harf emas. So‘z yozilishida ishlatiladigan maxsus belgi.</p></div>';
       });
     });
+  }
+
+  function openLanguageAlphabet(title, list, language) {
+    openPanel(title, function (body) {
+      var intro = language === 'arabic'
+        ? 'Har bir arab harfini bosib, nomi, talaffuzga yaqin tovushi va misol so‘zni ko‘r. Arab yozuvi o‘ngdan chapga yoziladi.'
+        : 'Har bir ingliz harfini bosib, harf nomi va so‘z ichida qanday tovush berishiga misolni ko‘r.';
+      body.innerHTML =
+        '<p class="muted">' + intro + '</p>' +
+        (language === 'arabic'
+          ? '<div class="notice">Eslatma: arab tilidagi ح، ع، ص، ض، ط، ظ، ق kabi tovushlar o‘zbek tilidagi tovushlardan farq qiladi. Qavs ichidagi yozuvlar talaffuzni taxminan tushuntirish uchun berilgan.</div>'
+          : '<div class="notice">Muhim: ingliz tilida harf nomi va so‘z ichidagi tovushi bir xil bo‘lavermaydi. Bir harf turli so‘zlarda turlicha o‘qilishi mumkin. Quyida keng tarqalgan misollar berilgan.</div>') +
+        '<div class="cards" id="langAlphaCards"></div><div id="langAlphaDetail"></div>';
+
+      var wrap = document.getElementById('langAlphaCards');
+      var det = document.getElementById('langAlphaDetail');
+      list.forEach(function (a) {
+        var card = document.createElement('div');
+        card.className = 'letter-card';
+        if (language === 'arabic') {
+          card.innerHTML = '<div class="letter" dir="rtl" lang="ar">' + a[0] + '</div><b>' + a[1] + '</b>';
+        } else {
+          card.innerHTML = '<div class="letter">' + a[0] + ' ' + a[1] + '</div><b>' + a[2] + '</b>';
+        }
+        card.addEventListener('click', function () {
+          if (language === 'arabic') {
+            det.innerHTML = '<div class="detail"><div class="letter" dir="rtl" lang="ar">' + a[0] + '</div><b>Harf nomi:</b> ' + a[1] +
+              '<br><b>O‘qilishi:</b> ' + a[2] + '<br><b>Misol:</b> ' + a[3] + '</div>';
+          } else {
+            det.innerHTML = '<div class="detail"><div class="letter">' + a[0] + ' ' + a[1] + '</div><b>Harf nomi:</b> ' + a[2] +
+              '<br><b>O‘qilishi:</b> ' + a[3] + '</div>';
+          }
+        });
+        wrap.appendChild(card);
+      });
+    });
+  }
+
+  function openArabicAlphabet() {
+    openLanguageAlphabet('🕌 Arab alifbosi', arabicAlphabet, 'arabic');
+  }
+
+  function openEnglishAlphabet() {
+    openLanguageAlphabet('🇬🇧 Ingliz alifbosi', englishAlphabet, 'english');
   }
 
   function openWords() {
@@ -578,15 +687,15 @@ button{cursor:pointer;border:0}
   function openAchievements() {
     openPanel('🏆 Mening yutuqlarim', function (body) {
       var list = [
-        ['ten', '🌟', 'Bilimdon', '10 ta to‘g‘ri javob'],
+        ['ten', '🌟', 'Bilimdon', '10 ta tög‘ri javob'],
         ['fifty', '⭐', 'Yulduzcha', '50 ball'],
         ['hundred', '🏆', 'Chempion', '100 ball'],
-        ['math_add_1', '🧮', 'Qo‘shish (+)', '1-bosqichni 7+ ball bilan tugatish'],
-        ['math_sub_1', '🧮', 'Ayirish (−)', '1-bosqichni 7+ ball bilan tugatish'],
-        ['math_mul_1', '🧮', 'Ko‘paytirish (×)', '1-bosqichni 7+ ball bilan tugatish'],
-        ['math_div_1', '🧮', 'Bo‘lish (÷)', '1-bosqichni 7+ ball bilan tugatish'],
+        ['math_add_1', '🧮', 'Qöşiş (+)', '1-bosqichni 7+ ball bilan tugatiş'],
+        ['math_sub_1', '🧮', 'Ayiriş (−)', '1-bosqichni 7+ ball bilan tugatiş'],
+        ['math_mul_1', '🧮', 'Köpaytiriş (×)', '1-bosqichni 7+ ball bilan tugatiş'],
+        ['math_div_1', '🧮', 'Böliş (÷)', '1-bosqichni 7+ ball bilan tugatiş'],
         ['color_quiz', '🎨', 'Rang bilimdoni', 'Rang testida 7+ ball'],
-        ['word_quiz', '🌍', 'So‘z bilimdoni', 'So‘z testida 7+ ball']
+        ['word_quiz', '🌍', 'Söz bilimdoni', 'Söz testida 7+ ball']
       ];
 
       var cardsHtml = list.map(function (a) {
@@ -597,7 +706,7 @@ button{cursor:pointer;border:0}
 
       body.innerHTML =
         '<h3>Jami ball: ' + data.points + ' ⭐</h3>' +
-        '<p>To‘g‘ri javoblar: ' + data.correct + ' • Jami javoblar: ' + data.answered + '</p>' +
+        '<p>Tög‘ri javoblar: ' + data.correct + ' • Jami javoblar: ' + data.answered + '</p>' +
         '<div class="cards">' + cardsHtml + '</div>' +
         '<div class="notice">Ballar va yutuqlar ushbu brauzerning localStorage xotirasida saqlanadi.</div>' +
         '<button type="button" class="btn red" id="resetProgBtn">Natijalarni tozalash</button>';
@@ -621,6 +730,8 @@ button{cursor:pointer;border:0}
     openDeck('🍎 Meva va oziq-ovqatlar', foods, 'Xurmo — persimmon, Finik — date. Ular ikki xil mahsulot.');
   });
   document.getElementById('goAlphabet').addEventListener('click', openAlphabet);
+  document.getElementById('goArabicAlphabet').addEventListener('click', openArabicAlphabet);
+  document.getElementById('goEnglishAlphabet').addEventListener('click', openEnglishAlphabet);
   document.getElementById('goWords').addEventListener('click', openWords);
   document.getElementById('goAchievements').addEventListener('click', openAchievements);
 
